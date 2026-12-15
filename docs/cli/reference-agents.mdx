@@ -2692,6 +2692,44 @@ Install the pre-commit hook
 infisical scan install --pre-commit-hook
 ```
 
+## `secrets agent-proxy start`
+
+```text
+infisical secrets agent-proxy start [flags]
+```
+
+The `secrets agent-proxy start` command launches the agent proxy, which acts as a man-in-the-middle (MITM) proxy to broker credentials on the wire. You can configure various options such as authentication, logging, refresh intervals, and network policies to tailor its operation.
+
+### Flags
+
+- `--client-id <string>`: universal auth client id for the agent proxy machine identity
+- `--client-secret <string>`: universal auth client secret for the agent proxy machine identity
+- `--log-file <string>`: also write json logs to this file (in addition to the console/json stream)
+- `--log-format <string>`: log output format: console | json
+- `--poll-interval <int>`: seconds between permission/credential refreshes for active agents
+- `--port <int>`: port for the agent proxy to listen on
+- `--unmatched-host <string>`: policy for hosts with no proxied service: allow | block
+
+### Examples
+
+Start the agent proxy with default settings
+
+```bash
+infisical secrets agent-proxy start
+```
+
+Start the agent proxy with custom port and log file
+
+```bash
+infisical secrets agent-proxy start --port 18000 --log-file proxy.log
+```
+
+Start the agent proxy with JSON log format and specific refresh interval
+
+```bash
+infisical secrets agent-proxy start --log-format json --poll-interval 120
+```
+
 ## `secrets-manager`
 
 ```text
