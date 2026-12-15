@@ -2033,6 +2033,30 @@ The hook runs `infisical scan git-changes -v --staged` before each commit and bl
 </CLICommand>
 
 <CLICommand
+  id="secrets-agent-proxy-start"
+  command="secrets agent-proxy start"
+  usage="[flags]"
+  flags={[
+    { name: "--client-id", value: "<string>", type: "string", description: "universal auth client id for the agent proxy machine identity" },
+    { name: "--client-secret", value: "<string>", type: "string", description: "universal auth client secret for the agent proxy machine identity" },
+    { name: "--log-file", value: "<string>", type: "string", description: "also write json logs to this file (in addition to the console/json stream)" },
+    { name: "--log-format", value: "<string>", type: "string", default: "console", description: "log output format: console | json" },
+    { name: "--poll-interval", value: "<int>", type: "int", default: "60", description: "seconds between permission/credential refreshes for active agents" },
+    { name: "--port", value: "<int>", type: "int", default: "17322", description: "port for the agent proxy to listen on" },
+    { name: "--unmatched-host", value: "<string>", type: "string", default: "allow", description: "policy for hosts with no proxied service: allow | block" },
+  ]}
+  examples={[
+    { title: "Start the agent proxy with default settings", code: "infisical secrets agent-proxy start" },
+    { title: "Start the agent proxy with custom port and log file", code: "infisical secrets agent-proxy start --port 18000 --log-file proxy.log" },
+    { title: "Start the agent proxy with JSON log format and specific refresh interval", code: "infisical secrets agent-proxy start --log-format json --poll-interval 120" },
+  ]}
+>
+
+The `secrets agent-proxy start` command launches the agent proxy, which acts as a man-in-the-middle (MITM) proxy to broker credentials on the wire. You can configure various options such as authentication, logging, refresh intervals, and network policies to tailor its operation.
+
+</CLICommand>
+
+<CLICommand
   id="secrets-manager"
   command="secrets-manager"
 >
